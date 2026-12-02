@@ -19,11 +19,11 @@ const SequentialTypewriter = ({
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
+    let innerTimeout;
     const timeout = setTimeout(() => {
       if (showFinalContent) {
-        // If looping, restart after showing final content
         if (loop) {
-          setTimeout(() => {
+          innerTimeout = setTimeout(() => {
             setShowFinalContent(false);
             setIsTransitioning(false);
             setIsClearing(false);
@@ -36,42 +36,38 @@ const SequentialTypewriter = ({
       }
 
       if (isClearing) {
-        // Start transition effect
         setIsTransitioning(true);
-        
-        // Clear all words and show final content after transition
-        setTimeout(() => {
+        innerTimeout = setTimeout(() => {
           setCompletedWords([]);
           setCurrentText('');
           setShowFinalContent(true);
-          console.log('Final content should now show');
           onComplete();
         }, 300);
         return;
       }
 
       if (currentWordIndex >= words.length) {
-        // All words completed, wait then clear
-        setTimeout(() => {
+        innerTimeout = setTimeout(() => {
           setIsClearing(true);
         }, pauseBeforeClear);
         return;
       }
 
       const currentWord = words[currentWordIndex];
-      
+
       if (currentText.length < currentWord.length) {
-        // Continue typing current word
         setCurrentText(currentWord.substring(0, currentText.length + 1));
       } else {
-        // Current word complete, move to next
         setCompletedWords(prev => [...prev, { text: currentWord, index: currentWordIndex }]);
         setCurrentText('');
         setCurrentWordIndex(prev => prev + 1);
       }
     }, currentText.length < words[currentWordIndex]?.length ? speed : pauseBetweenWords);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      if (innerTimeout) clearTimeout(innerTimeout);
+    };
   }, [currentText, currentWordIndex, words, speed, pauseBetweenWords, pauseBeforeClear, pauseBeforeRestart, showFinalContent, isClearing, loop, onComplete]);
 
   if (showFinalContent && finalContent) {

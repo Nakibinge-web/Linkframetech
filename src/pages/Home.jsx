@@ -1,5 +1,4 @@
 import Hero from '../components/sections/Hero';
-import Marquee from '../components/sections/Marquee';
 import ServicesSection from '../components/sections/Services';
 import WhyUs from '../components/sections/WhyUs';
 import ProjectsSection from '../components/sections/Projects';
@@ -10,10 +9,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
       <ServicesSection />
-      <WhyUs />
       <ProjectsSection />
+      <WhyUs />
       <Process />
       <CtaBanner />
     </>

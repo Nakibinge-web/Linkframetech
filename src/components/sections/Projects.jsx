@@ -1,205 +1,135 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
-import useInView from '../../hooks/useInView';
+import { motion } from 'framer-motion';
+import SectionEyebrow, { EASE, VIEWPORT } from '../common/SectionEyebrow';
+import TechLogo from '../common/TechLogo';
+import { projects as allProjects } from '../../data/projectsData';
 
-const projects = [
-  {
-    id: 1,
-    title: 'School Management System',
-    category: 'IMS',
-    client: 'Secondary School, Uganda',
-    year: '2024',
-    description: 'End-to-end platform — admissions, grades, attendance, and staff records unified in one system.',
-    metric: '65%',
-    metricLabel: 'Admin reduction',
-    tags: ['React', 'Laravel', 'MySQL'],
-    image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80',
-    accent: '[#0099cc]',
-    size: 'large',
-  },
-  {
-    id: 2,
-    title: 'Brand Identity Film',
-    category: 'VFX',
-    client: 'Fintech Startup, Lagos',
-    year: '2024',
-    description: 'Motion graphics and visual effects for a fintech startup launch campaign.',
-    metric: '2M+',
-    metricLabel: 'Social views',
-    tags: ['After Effects', 'Motion Graphics'],
-    image: 'https://images.unsplash.com/photo-1536240478700-b869ad10e128?w=700&q=80',
-    accent: 'brand-orange',
-    size: 'small',
-  },
-  {
-    id: 3,
-    title: 'NGO Operations Portal',
-    category: 'Software',
-    client: 'NGO, East Africa',
-    year: '2023',
-    description: 'Custom web portal for managing volunteers, donations, and field reports across 5 regions.',
-    metric: '5',
-    metricLabel: 'Regions unified',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80',
-    accent: 'brand-orange',
-    size: 'small',
-  },
-];
+const projects = allProjects.slice(0, 3);
 
 export default function ProjectsSection() {
-  const [headerRef, headerInView] = useInView();
-  const [bentoRef, bentoInView] = useInView();
-
-  const large = projects.find(p => p.size === 'large');
-  const small = projects.filter(p => p.size === 'small');
-
   return (
-    <section className="section-padding bg-[#080808] relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:60px_60px]" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#0099cc]/[0.03] rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="container-max relative z-10">
-
-        {/* Header */}
-        <div ref={headerRef} className={`fade-up ${headerInView ? 'in-view' : ''} flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 text-center sm:text-left`}>
+    <section className="relative overflow-hidden bg-brand-grey text-bg-dark py-16 sm:py-20 lg:py-28 border-t border-bg-dark/15">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 lg:px-14">
+        {/* Header Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8"
+        >
           <div>
-            <div className="flex items-center gap-3 mb-4 justify-center sm:justify-start">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-orange" />
-              <span className="text-text-muted text-xs font-medium tracking-[0.2em] uppercase">Our Work</span>
-            </div>
-            <h2 className="font-fraunces text-4xl sm:text-5xl font-bold text-text-light leading-[1.0]">
-              Projects we're<br /><span className="text-brand-orange">proud of.</span>
+            <SectionEyebrow label="Our Work" className="mb-3" />
+            <h2 className="font-fraunces text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-bg-dark leading-[1.05]">
+              Projects we&apos;re proud of
             </h2>
           </div>
-          <Link to="/portfolio" className="group inline-flex items-center justify-center sm:justify-start gap-2 text-text-muted text-sm hover:text-text-light transition-colors duration-200 shrink-0">
-            View all projects
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-        </div>
 
-        {/* Bento grid */}
-        <div ref={bentoRef} className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <p className="text-bg-dark/65 text-xs sm:text-sm leading-relaxed max-w-sm lg:text-right font-mono">
+            // Selected work across software, information systems, and visual media.
+          </p>
+        </motion.div>
 
-          {/* Large card — spans 2 cols, 2 rows */}
-          {large && (() => {
-            const isOrange = large.accent === 'brand-orange';
-            const accentText = isOrange ? 'text-brand-orange' : 'text-[#0099cc]';
-            const borderBase = isOrange ? 'border-brand-orange/20' : 'border-[#0099cc]/20';
-            const borderHover = isOrange ? 'hover:border-brand-orange/50' : 'hover:border-[#0099cc]/50';
-            const scanLine = isOrange ? 'from-brand-orange' : 'from-[#0099cc]';
-            const hoverShadow = isOrange ? 'hover:shadow-[0_0_80px_-15px_rgba(242,102,34,0.3)]' : 'hover:shadow-[0_0_80px_-15px_rgba(0,153,204,0.28)]';
-            const catStyle = isOrange ? 'border-brand-orange/30 bg-brand-orange/10 text-brand-orange' : 'border-[#0099cc]/30 bg-[#0099cc]/10 text-[#0099cc]';
-            return (
-              <div className={`fade-up delay-100 ${bentoInView ? 'in-view' : ''} lg:col-span-2 lg:row-span-2 group relative rounded-2xl border ${borderBase} ${borderHover} bg-[#0b0b0b] overflow-hidden transition-all duration-500 ${hoverShadow} hover:-translate-y-1 min-h-[420px] flex flex-col`}>
-                <div className={`absolute top-0 left-0 w-0 group-hover:w-full h-px bg-gradient-to-r ${scanLine} to-transparent transition-all duration-700`} />
+        {/* Animated 1px Rule */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="h-px w-full bg-bg-dark/15 origin-left mb-12"
+        />
 
-                {/* Image — top half */}
-                <div className="relative flex-1 overflow-hidden min-h-[220px]">
-                  <img src={large.image} alt={large.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/20 to-transparent" />
-                  {/* Category badge */}
-                  <div className="absolute top-4 left-4">
-                    <span className={`text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded border ${catStyle}`}>{large.category}</span>
-                  </div>
-                  {/* Year */}
-                  <div className="absolute top-4 right-4">
-                    <span className="text-text-muted/60 text-xs font-mono">{large.year}</span>
-                  </div>
+        {/* Project Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {projects.map((p, idx) => (
+            <motion.article
+              key={p.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+              className="bg-text-light border border-bg-dark/15 flex flex-col justify-between group"
+            >
+              <div>
+                {/* Top Photo with Sharp Corner Badges */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-bg-dark">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute top-3.5 left-3.5 bg-bg-dark text-text-light text-[10px] font-semibold tracking-[0.16em] uppercase px-3 py-1">
+                    {p.badge}
+                  </span>
+                  <span className="absolute top-3.5 right-3.5 bg-text-light text-bg-dark text-[11px] font-bold px-2.5 py-1 border border-bg-dark/15">
+                    {p.num}
+                  </span>
                 </div>
 
-                {/* Content — bottom */}
-                <div className="p-7 lg:p-8">
-                  <p className="text-text-muted text-xs mb-2">{large.client}</p>
-                  <h3 className="font-fraunces text-2xl lg:text-3xl font-bold text-text-light mb-3 leading-snug">{large.title}</h3>
-                  <p className="text-text-muted text-sm leading-[1.85] mb-5">{large.description}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                      {large.tags.map(tag => (
-                        <span key={tag} className={`text-[10px] px-2.5 py-1 rounded-full border ${isOrange ? 'border-brand-orange/20' : 'border-[#0099cc]/20'} text-text-muted`}>{tag}</span>
-                      ))}
-                    </div>
-                    <div className="text-right shrink-0 ml-4">
-                      <p className={`font-fraunces text-3xl font-bold ${accentText}`}>{large.metric}</p>
-                      <p className="text-text-muted text-[10px]">{large.metricLabel}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
+                {/* Card Content */}
+                <div className="p-7 sm:p-8">
+                  <h3 className="font-fraunces text-xl sm:text-2xl font-bold uppercase tracking-tight text-bg-dark mb-3 leading-snug">
+                    {p.title}
+                  </h3>
+                  <p className="text-bg-dark/70 text-sm leading-[1.75] mb-6">
+                    {p.summary}
+                  </p>
 
-          {/* Small cards — right column */}
-          {small.map(({ id, title, category, client, year, description, metric, metricLabel, tags, image, accent }, i) => {
-            const isOrange = accent === 'brand-orange';
-            const accentText = isOrange ? 'text-brand-orange' : 'text-[#0099cc]';
-            const borderBase = isOrange ? 'border-brand-orange/15' : 'border-[#0099cc]/15';
-            const borderHover = isOrange ? 'hover:border-brand-orange/45' : 'hover:border-[#0099cc]/45';
-            const scanLine = isOrange ? 'from-brand-orange' : 'from-[#0099cc]';
-            const glowColor = isOrange ? 'bg-brand-orange/[0.06] group-hover:bg-brand-orange/[0.12]' : 'bg-[#0099cc]/[0.05] group-hover:bg-[#0099cc]/[0.1]';
-            const hoverShadow = isOrange ? 'hover:shadow-[0_0_50px_-15px_rgba(242,102,34,0.25)]' : 'hover:shadow-[0_0_50px_-15px_rgba(0,153,204,0.22)]';
-            const catStyle = isOrange ? 'border-brand-orange/30 bg-brand-orange/10 text-brand-orange' : 'border-[#0099cc]/30 bg-[#0099cc]/10 text-[#0099cc]';
-
-            return (
-              <div key={id} className={`fade-up delay-${(i + 2) * 100} ${bentoInView ? 'in-view' : ''} group relative rounded-2xl border ${borderBase} ${borderHover} bg-[#0b0b0b] overflow-hidden transition-all duration-500 ${hoverShadow} hover:-translate-y-1 flex flex-col`}>
-                <div className={`absolute top-0 left-0 w-0 group-hover:w-full h-px bg-gradient-to-r ${scanLine} to-transparent transition-all duration-700`} />
-                <div className={`absolute -top-10 -right-10 w-40 h-40 ${glowColor} rounded-full blur-[60px] pointer-events-none transition-all duration-500`} />
-
-                {/* Image */}
-                <div className="relative h-40 overflow-hidden">
-                  <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/10 to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className={`text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded border ${catStyle}`}>{category}</span>
-                  </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="text-text-muted/60 text-xs font-mono">{year}</span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10 p-6 flex flex-col flex-1">
-                  <p className="text-text-muted text-xs mb-1.5">{client}</p>
-                  <h3 className="font-fraunces text-lg font-bold text-text-light mb-2 leading-snug">{title}</h3>
-                  <p className="text-text-muted text-xs leading-[1.85] mb-4 flex-1">{description}</p>
-                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.05]">
-                    <div className="flex flex-wrap gap-1.5">
-                      {tags.slice(0, 2).map(tag => (
-                        <span key={tag} className={`text-[10px] px-2 py-0.5 rounded border ${isOrange ? 'border-brand-orange/15' : 'border-[#0099cc]/15'} text-text-muted`}>{tag}</span>
-                      ))}
-                    </div>
-                    <div className="text-right shrink-0 ml-3">
-                      <p className={`font-fraunces text-xl font-bold ${accentText}`}>{metric}</p>
-                      <p className="text-text-muted text-[9px]">{metricLabel}</p>
-                    </div>
-                  </div>
+                  {/* Square-Bulleted Metadata & Real Stack Logos */}
+                  <ul className="space-y-2.5 text-xs text-bg-dark/80 font-medium">
+                    <li className="flex items-center gap-2.5">
+                      <span className="w-1.5 h-1.5 bg-brand-orange shrink-0" />
+                      <span>
+                        {p.client} ({p.year})
+                      </span>
+                    </li>
+                    {p.tags.slice(0, 3).map((tag) => (
+                      <li key={tag} className="flex items-center gap-2.5">
+                        <TechLogo name={tag} size="w-4 h-4" />
+                        <span>{tag}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            );
-          })}
 
+              {/* Full-Width Bottom Brand-Blue CTA Bar */}
+              <div className="px-7 sm:px-8 pb-7 sm:pb-8">
+                <Link
+                  to={`/portfolio/${p.slug}`}
+                  className="group/btn flex items-center justify-between w-full bg-brand-blue text-text-light text-xs font-semibold tracking-[0.16em] uppercase px-5 py-3.5 transition-colors duration-150 hover:bg-brand-orange"
+                >
+                  <span>View Case Study</span>
+                  <span className="transition-transform duration-150 group-hover/btn:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              </div>
+            </motion.article>
+          ))}
         </div>
 
-        {/* Bottom strip */}
-        <div className={`fade-up delay-400 ${bentoInView ? 'in-view' : ''} mt-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left`}>
-          <div className="flex items-center gap-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
-            <span className="text-text-muted text-xs">More projects in progress — check back soon.</span>
-          </div>
-          <Link to="/portfolio" className="group inline-flex items-center gap-2 text-brand-orange text-sm font-medium hover:text-brand-orange/80 transition-colors duration-200">
-            See full portfolio
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+        {/* Clean Bottom Note */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="pt-10 mt-12 border-t border-bg-dark/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <span className="text-xs tracking-[0.18em] uppercase text-bg-dark/65 font-medium">
+            More projects in progress — check back soon.
+          </span>
+          <Link
+            to="/portfolio"
+            className="group inline-flex items-center gap-2 text-brand-blue text-xs font-semibold tracking-[0.16em] uppercase hover:text-brand-orange transition-colors"
+          >
+            <span>See full portfolio</span>
+            <span className="transition-transform duration-150 group-hover:translate-x-1">→</span>
           </Link>
-        </div>
-
+        </motion.div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
     </section>
   );
 }
